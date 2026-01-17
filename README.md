@@ -1,9 +1,9 @@
-# Smart_Sentiment_Analyzer
+🎬# Smart_Sentiment_Analyzer
 Smart Sentiment Analyzer This project is a complete Machine Learning pipeline and web application designed to classify user reviews into Positive, Neutral, or Negative categories.
 
 
 
-This project is a complete Machine Learning pipeline and web application designed to classify user reviews into Positive, Neutral, or Negative categories.
+📚This project is a complete Machine Learning pipeline and web application designed to classify user reviews into Positive, Neutral, or Negative categories.
 
 1. Data Processing
 The system utilizes a Yelp review dataset. A preprocessing script () transforms numerical ratings into categorical sentiment labels and prepares the text for analysis.create_yelp_sentiment_dataset.py
