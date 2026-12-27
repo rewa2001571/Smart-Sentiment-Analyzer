@@ -1,34 +1,58 @@
-🎬# Smart_Sentiment_Analyzer
-Smart Sentiment Analyzer This project is a complete Machine Learning pipeline and web application designed to classify user reviews into Positive, Neutral, or Negative categories.
+# Smart Sentiment Analyzer
 
+**Natural Language Processing · Machine Learning · Interactive Web Application**
 
+An end-to-end academic prototype that converts user reviews into sentiment insights. It classifies English text as **positive, neutral, or negative** and presents predictions and class probabilities through an interactive Streamlit interface.
 
+> First-year academic project — a selected sample of foundational AI development, not the full extent of my current capabilities.
 
+![Application overview](home.png)
 
+## What it demonstrates
 
+- Text preprocessing and transformation of Yelp review ratings into sentiment labels.
+- TF-IDF feature engineering with unigrams and bigrams (up to 8,000 features).
+- Logistic Regression with balanced class weights; stratified 80/20 train–test split.
+- Evaluation using accuracy and a classification report.
+- Serialized model and vectorizer for interactive inference in Streamlit.
 
+## Application workflow
 
+Review text → preprocessing → TF-IDF → trained classifier → sentiment and class probabilities
 
-📚This project is a complete Machine Learning pipeline and web application designed to classify user reviews into Positive, Neutral, or Negative categories.
+| Example reviews | Text input |
+|---|---|
+| ![Examples](example-reviews.png) | ![Input](text-input.png) |
+| **Positive classification** | **Negative classification** |
+| ![Positive](positive-analysis.png) | ![Negative](negative-analysis.png) |
+| **Positive probabilities** | **Negative probabilities** |
+| ![Positive probabilities](positive-probabilities.png) | ![Negative probabilities](negative-probabilities.png) |
+| **System workflow** | **Assistant interface** |
+| ![Workflow](workflow.png) | <img src="assistant.png" alt="Assistant interface" width="240"> |
 
-1. Data Processing
-The system utilizes a Yelp review dataset. A preprocessing script () transforms numerical ratings into categorical sentiment labels and prepares the text for analysis.create_yelp_sentiment_dataset.py
+## Technical stack
 
-2. Machine Learning Pipeline
-Vectorization: Text is converted into numerical features using TF-IDF (Term Frequency-Inverse Document Frequency), capturing both individual words and two-word phrases (bigrams).
+Python · scikit-learn · pandas · NLTK · joblib · Streamlit
 
-Classification: A Logistic Regression model is trained with balanced class weights to ensure high accuracy across all sentiment types.
+## Repository guide
 
-Storage: The trained model and vectorizer are serialized as files for efficient deployment..pkl
+| File | Purpose |
+|---|---|
+| `app.py` | Streamlit application and inference interface |
+| `create_yelp_sentiment_dataset.py` | Dataset preparation |
+| `train_model.py` | Training, evaluation and artifact generation |
+| `sentiment_model.pkl` | Trained classifier |
+| `tfidf_vectorizer.pkl` | Fitted feature extractor |
 
-3. Application Deployment
-The project features a professional web interface built with Streamlit (). It includes:app.py
+## Running the prototype
 
-Real-time NLP: Dynamic text cleaning (removing stopwords and special characters) before prediction.
+Install the Python libraries listed above in a virtual environment, then run:
 
-Interactive UI: A modern dashboard for users to input custom text and receive instant sentiment analysis results.
+```bash
+streamlit run app.py
+```
 
-4. Technical Stack
-Language: Python
+The saved model and vectorizer are included. Retraining requires the prepared Yelp dataset at `data/yelp_sentiment_final.csv`; it is not included in this repository. The model can struggle with sarcasm, ambiguity and very short text. No production accuracy or deployment claim is made.
 
-Libraries: Scikit-learn (ML), NLTK (NLP), Pandas (Data), Streamlit (Frontend).
+---
+Developed by **Rewa Yones** · Artificial Intelligence undergraduate
